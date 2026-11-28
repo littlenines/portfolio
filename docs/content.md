@@ -64,11 +64,11 @@ The download link is commented out in `Contact.astro` until a CV exists. To turn
   address, not the one you chose.
 - pnpm is pinned through `packageManager` in `package.json`. Vercel only honours it with the environment
   variable `ENABLE_EXPERIMENTAL_COREPACK=1`.
-- Node: `engines.node` in `package.json` is pinned to `24.x`, so Vercel builds with Node 24 and only moves to
+- Node: `engines.node` in `package.json` is pinned to `26.x`, so Vercel builds with Node 26 and only moves to
   a new major when you change it (an open range like `>=22` makes Vercel warn and upgrade on its own). CI runs
-  on Node 24 to match. Local development on a newer Node is fine; pnpm doesn't enforce `engines`. When
-  Vercel offers Node 26 for builds, bump `engines.node` and the CI `node-version` together. The pinned major
-  must still meet `astro`'s minimum Node version.
+  on Node 26 to match, and so does local development. To move to a new major, bump `engines.node` and the CI
+  `node-version` together, once Vercel offers it for builds. The pinned major must still meet `astro`'s
+  minimum Node version.
 - Speed Insights: `<SpeedInsights />` from `@vercel/speed-insights` sits at the end of `<body>` in
   `Layout.astro`. It reports real visitors' Web Vitals to the Vercel dashboard. Its collector script is served
   by Vercel at `/_vercel/speed-insights/script.js`, so locally it isn't found and nothing is reported.
