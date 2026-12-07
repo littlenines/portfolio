@@ -15,6 +15,14 @@ AI agents don't have to guess. When a rule and the code disagree, fix the code o
 
 CI (`.github/workflows/ci.yml`) runs all of them on every push to `master` and on every pull request.
 
+Dependabot's minor and patch updates merge themselves (`.github/workflows/dependabot-auto-merge.yml`): the
+workflow turns on auto-merge, and GitHub merges once the checks that `master`'s ruleset requires (CI's
+`check` and the `Vercel` deployment) pass. Major updates, including grouped PRs with a major inside, wait for
+a manual merge; if a group PR becomes major after auto-merge was turned on, the workflow turns it off again.
+
+A merge made with `GITHUB_TOKEN` doesn't start CI on `master`, so the ruleset also requires branches to be up
+to date before merging: every Dependabot PR has passed CI against the current `master` before it lands.
+
 ## Naming
 
 - **Full words, no abbreviations.** `breakpoint()`, not `bp()`; `button`, not `btn` in new code. Names are
